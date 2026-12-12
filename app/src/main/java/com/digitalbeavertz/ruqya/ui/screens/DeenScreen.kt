@@ -49,6 +49,8 @@ data class DeenApp(val id: String, val pkg: String, val name: String, val taglin
 val DEEN_APPS = listOf(
     DeenApp("ruqya", "com.digitalbeavertz.ruqya", "Ruqya Shariyya", R.string.deen_ruqya, R.drawable.deen_ruqya),
     DeenApp("bukhari", "com.digitalbeavertz.bukhari", "Sahih Al Bukhari", R.string.deen_bukhari, R.drawable.deen_bukhari),
+    DeenApp("swawm", "com.digitalbeavertz.swawm", "Swawm ya Ramadhan", R.string.deen_swawm, R.drawable.deen_swawm),
+    DeenApp("jifunze", "com.digitalbeavertz.jifunzequran", "Jifunze Quran", R.string.deen_jifunze, R.drawable.deen_jifunze),
 )
 
 /** The Deen page on the Digital Beaver Apps site: every Islamic app, new ones as they come. */
