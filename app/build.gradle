@@ -12,8 +12,8 @@ android {
         applicationId "com.digitalbeavertz.ruqya"
         minSdk 26
         targetSdk 35
-        versionCode 8
-        versionName "1.5.2"
+        versionCode 9
+        versionName "1.5.3"
     }
 
     // The permanent release key lives outside the project (never commit it). Its properties
