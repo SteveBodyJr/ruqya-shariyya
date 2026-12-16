@@ -21,8 +21,8 @@ import com.digitalbeavertz.ruqya.R
 import com.digitalbeavertz.ruqya.data.ArabicFont
 import com.digitalbeavertz.ruqya.data.ThemeMode
 
-// From the user's reference: white surfaces, a vivid green for actions, a deep green header with a
-// gold arch line, and a mint highlight. Flat colours only: no gradients, no emoji.
+// Fresh green on white: green header and buttons, soft grey circles, two-tone icons, Inter.
+// Flat colours only: no gradients, no emoji.
 
 @Immutable
 data class RColors(
@@ -34,28 +34,35 @@ data class RColors(
     val line: Color,
     val green: Color,    // the brand colour: buttons, switches, the selected tab
     val onGreen: Color,
-    val header: Color,   // the deep green of the arch header
+    val header: Color,   // the green header; white text on it
+    val deep: Color,     // the dark cards on Home; white text on it
+    val link: Color,     // small green text on white (a little deeper, so it reads)
     val greenSoft: Color, // tinted fills (done states, source chips)
     val onGreenSoft: Color,
-    val gold: Color,     // verse numbers and small ornaments
+    val gold: Color,
+    val goldSoft: Color, // the virtues card
     val warn: Color,
     val dark: Boolean,
 )
 
 private val Light = RColors(
-    canvas = Color(0xFFFFFFFF), card = Color(0xFFFFFFFF), soft = Color(0xFFF2F5F3),
-    ink = Color(0xFF16201A), muted = Color(0xFF6A746E), line = Color(0xFFE1E7E3),
-    green = Color(0xFF1E9A45), onGreen = Color.White, header = Color(0xFF0F6B37),
-    greenSoft = Color(0xFFDDF1E3), onGreenSoft = Color(0xFF12632F),
-    gold = Color(0xFFD4A72C), warn = Color(0xFFC0392B), dark = false,
+    canvas = Color(0xFFFFFFFF), card = Color(0xFFFFFFFF), soft = Color(0xFFF5F6F7),
+    ink = Color(0xFF1D1F24), muted = Color(0xFF70747D), line = Color(0xFFE9EAED),
+    green = Color(0xFF1AB65C), onGreen = Color.White, header = Color(0xFF1AB65C),
+    deep = Color(0xFF17191D), link = Color(0xFF0E8A45),
+    greenSoft = Color(0xFFE6F7ED), onGreenSoft = Color(0xFF0B7A3C),
+    gold = Color(0xFFF5A623), goldSoft = Color(0xFFFEF4E2),
+    warn = Color(0xFFD93A3F), dark = false,
 )
 
 private val Dark = RColors(
-    canvas = Color(0xFF0C1210), card = Color(0xFF141C18), soft = Color(0xFF1C2621),
-    ink = Color(0xFFEAF1EC), muted = Color(0xFF93A198), line = Color(0xFF26312B),
-    green = Color(0xFF34B05A), onGreen = Color.White, header = Color(0xFF0D4425),
-    greenSoft = Color(0xFF183424), onGreenSoft = Color(0xFFB5E3C3),
-    gold = Color(0xFFE2BE5A), warn = Color(0xFFFF7A6E), dark = true,
+    canvas = Color(0xFF101113), card = Color(0xFF191B1E), soft = Color(0xFF24272B),
+    ink = Color(0xFFF2F3F5), muted = Color(0xFFA0A5AE), line = Color(0xFF2B2E33),
+    green = Color(0xFF1AB65C), onGreen = Color.White, header = Color(0xFF158F49),
+    deep = Color(0xFF24272B), link = Color(0xFF4FD086),
+    greenSoft = Color(0xFF17301F), onGreenSoft = Color(0xFF7FE0A9),
+    gold = Color(0xFFF5A623), goldSoft = Color(0xFF33291A),
+    warn = Color(0xFFFF7A7E), dark = true,
 )
 
 val LocalR = staticCompositionLocalOf { Light }
@@ -64,13 +71,12 @@ object RT {
     val colors: RColors @Composable get() = LocalR.current
 }
 
-/** Plus Jakarta Sans (OFL) for the interface. */
-val Jakarta = FontFamily(
-    Font(R.font.jakarta_regular, FontWeight.Normal),
-    Font(R.font.jakarta_medium, FontWeight.Medium),
-    Font(R.font.jakarta_semibold, FontWeight.SemiBold),
-    Font(R.font.jakarta_bold, FontWeight.Bold),
-    Font(R.font.jakarta_extrabold, FontWeight.ExtraBold),
+/** Inter (OFL), cut down to the Latin letters the app uses: one even family for the whole interface. */
+val Inter = FontFamily(
+    Font(R.font.inter_regular, FontWeight.Normal),
+    Font(R.font.inter_medium, FontWeight.Medium),
+    Font(R.font.inter_semibold, FontWeight.SemiBold),
+    Font(R.font.inter_bold, FontWeight.Bold),
 )
 
 /** The Arabic fonts the person can choose from. */
@@ -88,18 +94,21 @@ fun arabicFamily(f: ArabicFont): FontFamily = FontFamily(
 private val base = Typography()
 
 private val RTypography = Typography(
-    displaySmall = base.displaySmall.copy(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, fontSize = 32.sp, lineHeight = 38.sp, letterSpacing = (-0.8).sp),
-    headlineLarge = base.headlineLarge.copy(fontFamily = Jakarta, fontWeight = FontWeight.ExtraBold, fontSize = 28.sp, lineHeight = 34.sp, letterSpacing = (-0.6).sp),
-    headlineSmall = base.headlineSmall.copy(fontFamily = Jakarta, fontWeight = FontWeight.Bold, fontSize = 22.sp, lineHeight = 28.sp, letterSpacing = (-0.3).sp),
-    titleLarge = base.titleLarge.copy(fontFamily = Jakarta, fontWeight = FontWeight.Bold, fontSize = 19.sp, letterSpacing = (-0.2).sp),
-    titleMedium = base.titleMedium.copy(fontFamily = Jakarta, fontWeight = FontWeight.Bold, fontSize = 16.sp),
-    titleSmall = base.titleSmall.copy(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold, fontSize = 14.sp),
-    bodyLarge = base.bodyLarge.copy(fontFamily = Jakarta, fontSize = 16.sp, lineHeight = 25.sp),
-    bodyMedium = base.bodyMedium.copy(fontFamily = Jakarta, fontSize = 14.sp, lineHeight = 21.sp),
-    bodySmall = base.bodySmall.copy(fontFamily = Jakarta, fontSize = 12.sp, lineHeight = 17.sp),
-    labelLarge = base.labelLarge.copy(fontFamily = Jakarta, fontWeight = FontWeight.Bold, fontSize = 15.sp),
-    labelMedium = base.labelMedium.copy(fontFamily = Jakarta, fontWeight = FontWeight.SemiBold),
-    labelSmall = base.labelSmall.copy(fontFamily = Jakarta, fontWeight = FontWeight.Bold, letterSpacing = 0.6.sp),
+    displayLarge = base.displayLarge.copy(fontFamily = Inter, fontWeight = FontWeight.Bold, fontSize = 54.sp, lineHeight = 60.sp, letterSpacing = (-2).sp),
+    displayMedium = base.displayMedium.copy(fontFamily = Inter, fontWeight = FontWeight.Bold, fontSize = 44.sp, lineHeight = 50.sp, letterSpacing = (-1.4).sp),
+    displaySmall = base.displaySmall.copy(fontFamily = Inter, fontWeight = FontWeight.Bold, fontSize = 34.sp, lineHeight = 40.sp, letterSpacing = (-1).sp),
+    headlineLarge = base.headlineLarge.copy(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.6).sp),
+    headlineMedium = base.headlineMedium.copy(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 26.sp, lineHeight = 32.sp, letterSpacing = (-0.6).sp),
+    headlineSmall = base.headlineSmall.copy(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 21.sp, lineHeight = 27.sp, letterSpacing = (-0.4).sp),
+    titleLarge = base.titleLarge.copy(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 18.sp, lineHeight = 24.sp, letterSpacing = (-0.3).sp),
+    titleMedium = base.titleMedium.copy(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 16.sp, lineHeight = 22.sp, letterSpacing = (-0.2).sp),
+    titleSmall = base.titleSmall.copy(fontFamily = Inter, fontWeight = FontWeight.Medium, fontSize = 14.5.sp, lineHeight = 20.sp, letterSpacing = (-0.1).sp),
+    bodyLarge = base.bodyLarge.copy(fontFamily = Inter, fontWeight = FontWeight.Normal, fontSize = 15.5.sp, lineHeight = 24.sp, letterSpacing = 0.sp),
+    bodyMedium = base.bodyMedium.copy(fontFamily = Inter, fontWeight = FontWeight.Normal, fontSize = 14.sp, lineHeight = 21.sp, letterSpacing = 0.sp),
+    bodySmall = base.bodySmall.copy(fontFamily = Inter, fontWeight = FontWeight.Normal, fontSize = 12.5.sp, lineHeight = 18.sp, letterSpacing = 0.sp),
+    labelLarge = base.labelLarge.copy(fontFamily = Inter, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 20.sp, letterSpacing = (-0.1).sp),
+    labelMedium = base.labelMedium.copy(fontFamily = Inter, fontWeight = FontWeight.Medium, fontSize = 12.5.sp, lineHeight = 17.sp, letterSpacing = 0.sp),
+    labelSmall = base.labelSmall.copy(fontFamily = Inter, fontWeight = FontWeight.Medium, fontSize = 11.sp, lineHeight = 15.sp, letterSpacing = 0.sp),
 )
 
 @Composable

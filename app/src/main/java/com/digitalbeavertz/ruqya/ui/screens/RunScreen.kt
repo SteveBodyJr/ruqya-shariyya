@@ -1,5 +1,7 @@
 package com.digitalbeavertz.ruqya.ui.screens
 
+import com.digitalbeavertz.ruqya.ui.theme.RIcons
+import com.digitalbeavertz.ruqya.ui.components.CircleButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,14 +24,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Headphones
 import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -50,7 +48,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Share
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.Modifier
@@ -81,7 +78,7 @@ import com.digitalbeavertz.ruqya.ui.components.Meanings
 import com.digitalbeavertz.ruqya.ui.components.Note
 import com.digitalbeavertz.ruqya.ui.components.Sources
 import com.digitalbeavertz.ruqya.ui.components.iconFor
-import com.digitalbeavertz.ruqya.ui.components.StarBadge
+import com.digitalbeavertz.ruqya.ui.components.NumberCircle
 import com.digitalbeavertz.ruqya.ui.components.RCard
 import com.digitalbeavertz.ruqya.ui.components.QuietButton
 import com.digitalbeavertz.ruqya.ui.components.VirtuesCard
@@ -147,8 +144,9 @@ fun RunScreen(nav: NavHostController, id: String) {
 
     Column(Modifier.fillMaxSize().background(c.canvas)) {
         // Top: close, title, progress
-        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 4.dp, end = 16.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.Rounded.Close, stringResource(R.string.close), tint = c.ink) }
+        Row(Modifier.fillMaxWidth().statusBarsPadding().padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            CircleButton(RIcons.Close, stringResource(R.string.close)) { nav.popBackStack() }
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(session.title.t(), style = MaterialTheme.typography.titleMedium, color = c.ink)
                 Text(
@@ -161,9 +159,7 @@ fun RunScreen(nav: NavHostController, id: String) {
                 )
             }
             if (session.isRoutine) {
-                IconButton(onClick = { nav.navigate("customize/${session.id}") }) {
-                    Icon(Icons.Rounded.Tune, stringResource(R.string.choose_adhkar), tint = c.green)
-                }
+                CircleButton(RIcons.Tune, stringResource(R.string.choose_adhkar)) { nav.navigate("customize/${session.id}") }
             }
         }
         if (steps.isEmpty()) {
@@ -174,7 +170,7 @@ fun RunScreen(nav: NavHostController, id: String) {
             }
             return@Column
         }
-        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).height(4.dp).clip(RoundedCornerShape(50)).background(c.soft)) {
+        Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp).height(6.dp).clip(RoundedCornerShape(50)).background(c.soft)) {
             Box(Modifier.fillMaxWidth(((si + 1f) / (steps.size + 1f)).coerceIn(0.02f, 1f)).fillMaxHeight().clip(RoundedCornerShape(50)).background(c.green))
         }
 
@@ -195,7 +191,7 @@ fun RunScreen(nav: NavHostController, id: String) {
                 Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                RoundButton(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.previous), enabled = page > 0) {
+                RoundButton(RIcons.Back, stringResource(R.string.previous), enabled = page > 0) {
                     scope.launch { pager.animateScrollToPage(page - 1) }
                 }
                 Spacer(Modifier.width(10.dp))
@@ -203,7 +199,7 @@ fun RunScreen(nav: NavHostController, id: String) {
                     if (files(si).isNotEmpty()) {
                         val playing = play.key == keyOf(si) && play.playing
                         RoundButton(
-                            if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                            if (playing) RIcons.Pause else RIcons.Play,
                             stringResource(if (playing) R.string.pause else R.string.listen),
                             filled = true,
                         ) {
@@ -228,7 +224,7 @@ fun RunScreen(nav: NavHostController, id: String) {
                 Spacer(Modifier.width(10.dp))
                 GreenButton(
                     stringResource(if (si == steps.size - 1) R.string.finish else R.string.next),
-                    icon = Icons.AutoMirrored.Rounded.ArrowForward, iconAfter = true,
+                    icon = RIcons.Arrow, iconAfter = true,
                 ) { scope.launch { pager.animateScrollToPage(page + 1) } }
             }
         }
@@ -237,7 +233,7 @@ fun RunScreen(nav: NavHostController, id: String) {
     if (askDownload) {
         AlertDialog(
             onDismissRequest = { askDownload = false },
-            icon = { Icon(Icons.Rounded.Headphones, null, tint = c.green) },
+            icon = { Icon(RIcons.Headphones, null, tint = c.green) },
             title = { Text(stringResource(R.string.audio_title)) },
             text = { Text(stringResource(R.string.audio_ask)) },
             confirmButton = {
@@ -303,7 +299,7 @@ private fun StepPage(step: Step, playingFile: String?) {
                 Text(step.action.body[l], style = MaterialTheme.typography.bodyLarge, color = c.ink)
                 step.action.passages.forEach { ps ->
                     Spacer(Modifier.height(18.dp))
-                    Text(ps.name[l], style = MaterialTheme.typography.titleSmall, color = c.green)
+                    Text(ps.name[l], style = MaterialTheme.typography.titleSmall, color = c.link)
                     Spacer(Modifier.height(4.dp))
                     PassageText(ps, compact = true, playingFile = playingFile)
                 }
@@ -343,13 +339,13 @@ fun PassageText(passage: Passage, compact: Boolean = false, playingFile: String?
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    a.key, style = MaterialTheme.typography.labelMedium, color = c.green,
+                    a.key, style = MaterialTheme.typography.labelMedium, color = c.link,
                     modifier = Modifier.clip(RoundedCornerShape(50)).background(if (active) c.card else c.soft).padding(horizontal = 10.dp, vertical = 4.dp),
                 )
                 Spacer(Modifier.weight(1f))
                 val text = "${a.tanzil}\n\n${a.meaning(l)}\n\n" + context.getString(R.string.quran_ref, a.key)
-                IconButton(onClick = { copy(context, text) }) { Icon(Icons.Rounded.ContentCopy, stringResource(R.string.copy), tint = c.muted, modifier = Modifier.size(20.dp)) }
-                IconButton(onClick = { share(context, text) }) { Icon(Icons.Rounded.Share, stringResource(R.string.share), tint = c.muted, modifier = Modifier.size(20.dp)) }
+                IconButton(onClick = { copy(context, text) }) { Icon(RIcons.Copy, stringResource(R.string.copy), tint = c.muted, modifier = Modifier.size(20.dp)) }
+                IconButton(onClick = { share(context, text) }) { Icon(RIcons.Share, stringResource(R.string.share), tint = c.muted, modifier = Modifier.size(20.dp)) }
             }
             AyahArabic(a)
             Spacer(Modifier.height(8.dp))
@@ -385,7 +381,7 @@ private fun HowToPage(session: Session, nav: NavHostController, onStart: () -> U
         Spacer(Modifier.height(8.dp))
         h.steps(l).forEachIndexed { n, text ->
             Row(Modifier.padding(vertical = 6.dp), verticalAlignment = Alignment.Top) {
-                StarBadge("${n + 1}", 32.dp)
+                NumberCircle("${n + 1}", 32.dp)
                 Spacer(Modifier.width(10.dp))
                 Text(text, style = MaterialTheme.typography.bodyLarge, color = c.ink, modifier = Modifier.padding(top = 4.dp))
             }
@@ -395,7 +391,7 @@ private fun HowToPage(session: Session, nav: NavHostController, onStart: () -> U
             h.article?.let { a ->
                 QuietButton(stringResource(R.string.learn_more), Modifier.weight(1f)) { nav.navigate("article/$a") }
             }
-            GreenButton(stringResource(R.string.start), Modifier.weight(1f), icon = Icons.AutoMirrored.Rounded.ArrowForward, iconAfter = true, onClick = onStart)
+            GreenButton(stringResource(R.string.start), Modifier.weight(1f), icon = RIcons.Arrow, iconAfter = true, onClick = onStart)
         }
         Spacer(Modifier.navigationBarsPadding().height(24.dp))
     }
@@ -409,9 +405,9 @@ private fun FinishPage(session: Session, onDone: () -> Unit) {
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
     ) {
         Spacer(Modifier.height(40.dp))
-        IconBadge(Icons.Rounded.Check, 84.dp)
+        IconBadge(RIcons.Check, 84.dp)
         Spacer(Modifier.height(20.dp))
-        ArabicText("الْحَمْدُ لِلَّهِ", size = 34, color = c.green, align = TextAlign.Center)
+        ArabicText("الْحَمْدُ لِلَّهِ", size = 34, color = c.link, align = TextAlign.Center)
         Text(stringResource(R.string.finish_title), style = MaterialTheme.typography.headlineSmall, color = c.ink, textAlign = TextAlign.Center)
         Spacer(Modifier.height(10.dp))
         Text(
@@ -453,7 +449,7 @@ private fun Counter(done: Int, total: Int, onTap: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (complete) {
-            Icon(Icons.Rounded.Check, null, tint = c.onGreenSoft, modifier = Modifier.size(20.dp))
+            Icon(RIcons.Check, null, tint = c.onGreenSoft, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(6.dp))
         }
         Text("$done / $total", style = MaterialTheme.typography.titleMedium, color = if (complete) c.onGreenSoft else c.ink)

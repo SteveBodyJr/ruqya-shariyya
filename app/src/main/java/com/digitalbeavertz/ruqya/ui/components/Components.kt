@@ -1,5 +1,6 @@
 package com.digitalbeavertz.ruqya.ui.components
 
+import com.digitalbeavertz.ruqya.ui.theme.RIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -20,27 +21,10 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Bedtime
 import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.FamilyRestroom
-import androidx.compose.material.icons.rounded.HeartBroken
-import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.LocalHospital
-import androidx.compose.material.icons.rounded.NightsStay
-import androidx.compose.material.icons.rounded.PanTool
 import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Spa
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material.icons.rounded.WbTwilight
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -99,22 +83,22 @@ fun Txt.t(): String = this[lang()]
 fun arabicDigits(n: Int) = n.toString().map { '٠' + (it - '0') }.joinToString("")
 
 fun iconFor(name: String): ImageVector = when (name) {
-    "eye" -> Icons.Rounded.Visibility
-    "book" -> Icons.AutoMirrored.Rounded.MenuBook
-    "shield" -> Icons.Rounded.Shield
-    "moon" -> Icons.Rounded.NightsStay
-    "heart" -> Icons.Rounded.Favorite
-    "calm" -> Icons.Rounded.Spa
-    "family" -> Icons.Rounded.FamilyRestroom
-    "sun" -> Icons.Rounded.WbSunny
-    "sunset" -> Icons.Rounded.WbTwilight
-    "bed" -> Icons.Rounded.Bedtime
-    "hands" -> Icons.Rounded.PanTool
-    "block" -> Icons.Rounded.Block
-    "medical" -> Icons.Rounded.LocalHospital
-    "check" -> Icons.Rounded.CheckCircle
-    "envy" -> Icons.Rounded.HeartBroken
-    else -> Icons.Rounded.Info
+    "eye" -> RIcons.Eye
+    "book" -> RIcons.Quran
+    "shield" -> RIcons.Shield
+    "moon" -> RIcons.Nights
+    "heart" -> RIcons.Heart
+    "calm" -> RIcons.Leaf
+    "family" -> RIcons.Family
+    "sun" -> RIcons.Sun
+    "sunset" -> RIcons.Sunset
+    "bed" -> RIcons.Bed
+    "hands" -> RIcons.Duas
+    "block" -> RIcons.Block
+    "medical" -> RIcons.Medical
+    "check" -> RIcons.Done
+    "envy" -> RIcons.Broken
+    else -> RIcons.Info
 }
 
 /** A screen title with an optional back button and actions on the right. */
@@ -122,11 +106,12 @@ fun iconFor(name: String): ImageVector = when (name) {
 fun Header(title: String, onBack: (() -> Unit)? = null, subtitle: String? = null, actions: @Composable RowScope.() -> Unit = {}) {
     val c = RT.colors
     Row(
-        Modifier.fillMaxWidth().statusBarsPadding().padding(start = if (onBack == null) 20.dp else 6.dp, end = 8.dp, top = 8.dp, bottom = 4.dp),
+        Modifier.fillMaxWidth().statusBarsPadding().padding(start = 2.dp, top = 8.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (onBack != null) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back), tint = c.ink) }
+            CircleButton(RIcons.Back, stringResource(R.string.back), onClick = onBack)
+            Spacer(Modifier.width(12.dp))
         }
         Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
             Text(
@@ -140,12 +125,26 @@ fun Header(title: String, onBack: (() -> Unit)? = null, subtitle: String? = null
     }
 }
 
+/** A round soft button holding one icon. */
 @Composable
-fun SectionTitle(text: String, modifier: Modifier = Modifier) {
-    Text(
-        text.uppercase(), style = MaterialTheme.typography.labelSmall, color = RT.colors.muted,
-        modifier = modifier.padding(start = 4.dp, top = 18.dp, bottom = 8.dp),
-    )
+fun CircleButton(icon: ImageVector, label: String, tint: Color = RT.colors.ink, onClick: () -> Unit) {
+    Box(Modifier.size(42.dp).clip(CircleShape).background(RT.colors.soft).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Icon(icon, label, tint = tint, modifier = Modifier.size(22.dp))
+    }
+}
+
+/** A section heading, with an optional green link on the right ("See all"). */
+@Composable
+fun SectionTitle(text: String, modifier: Modifier = Modifier, action: String? = null, onAction: () -> Unit = {}) {
+    Row(modifier.fillMaxWidth().padding(start = 2.dp, top = 18.dp, bottom = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(text, style = MaterialTheme.typography.titleMedium, color = RT.colors.ink, modifier = Modifier.weight(1f))
+        if (action != null) {
+            Text(
+                action, style = MaterialTheme.typography.labelMedium, color = RT.colors.link,
+                modifier = Modifier.clip(RoundedCornerShape(50)).clickable(onClick = onAction).padding(horizontal = 6.dp, vertical = 4.dp),
+            )
+        }
+    }
 }
 
 /** A flat white card. */
@@ -157,7 +156,7 @@ fun RCard(
     padding: Dp = 16.dp,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(16.dp)
     Column(
         modifier.fillMaxWidth().clip(shape).background(fill)
             .then(if (fill == RT.colors.card && !RT.colors.dark) Modifier.border(1.dp, RT.colors.line, shape) else Modifier)
@@ -167,11 +166,11 @@ fun RCard(
     )
 }
 
-/** A round tinted icon. */
+/** A two-tone icon in a soft grey circle. */
 @Composable
-fun IconBadge(icon: ImageVector, size: Dp = 44.dp, fill: Color = RT.colors.greenSoft, tint: Color = RT.colors.onGreenSoft) {
+fun IconBadge(icon: ImageVector, size: Dp = 44.dp, fill: Color = RT.colors.soft, tint: Color = RT.colors.green) {
     Box(Modifier.size(size).clip(CircleShape).background(fill), contentAlignment = Alignment.Center) {
-        Icon(icon, null, tint = tint, modifier = Modifier.size(size * 0.5f))
+        Icon(icon, null, tint = tint, modifier = Modifier.size(size * 0.54f))
     }
 }
 
@@ -222,7 +221,7 @@ fun Basmala() {
     val c = content()
     ArabicText(
         if (p.arabicFont == ArabicFont.MADINAH) c.basmalaHafs else c.basmalaTanzil,
-        Modifier.padding(vertical = 6.dp), size = (p.arabicSize * 0.85f).toInt(), color = RT.colors.green, align = TextAlign.Center,
+        Modifier.padding(vertical = 6.dp), size = (p.arabicSize * 0.85f).toInt(), color = RT.colors.link, align = TextAlign.Center,
     )
 }
 
@@ -232,7 +231,7 @@ fun Meanings(translit: String?, meaning: (Lang) -> String) {
     val p = prefs()
     val c = RT.colors
     if (p.transliteration && !translit.isNullOrBlank()) {
-        Text(translit, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = c.green)
+        Text(translit, style = MaterialTheme.typography.bodyMedium.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic), color = c.link)
         Spacer(Modifier.height(6.dp))
     }
     p.meanings.forEachIndexed { i, l ->
@@ -244,31 +243,32 @@ fun Meanings(translit: String?, meaning: (Lang) -> String) {
 /** "Sahih Muslim 2186 · Sahih" chips. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Sources(sources: List<Source>, modifier: Modifier = Modifier) {
+fun Sources(sources: List<Source>, modifier: Modifier = Modifier, fill: Color = RT.colors.soft, color: Color = RT.colors.ink) {
     if (sources.isEmpty()) return
     val c = content()
     val l = lang()
     FlowRow(modifier, horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         sources.forEach { s ->
-            Chip(c.cite(s, l) + (s.grade?.let { " · ${it[l]}" } ?: ""))
+            Chip(c.cite(s, l) + (s.grade?.let { " · ${it[l]}" } ?: ""), fill = fill, color = color)
         }
     }
 }
 
 @Composable
-fun Chip(text: String, fill: Color = RT.colors.greenSoft, color: Color = RT.colors.onGreenSoft) {
+fun Chip(text: String, fill: Color = RT.colors.greenSoft, color: Color = RT.colors.onGreenSoft, onClick: (() -> Unit)? = null) {
     Text(
         text, style = MaterialTheme.typography.labelMedium, color = color,
-        modifier = Modifier.clip(RoundedCornerShape(50)).background(fill).padding(horizontal = 10.dp, vertical = 5.dp),
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(fill)
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).padding(horizontal = 12.dp, vertical = 6.dp),
     )
 }
 
-/** A note with a thin green rule on the side. */
+/** A quiet note. */
 @Composable
 fun Note(text: String) {
     val c = RT.colors
     Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(c.soft).padding(14.dp)) {
-        Box(Modifier.width(3.dp).height(18.dp).clip(RoundedCornerShape(2.dp)).background(c.green))
+        Icon(RIcons.Info, null, tint = c.green, modifier = Modifier.size(20.dp))
         Spacer(Modifier.width(10.dp))
         Text(text, style = MaterialTheme.typography.bodyMedium, color = c.ink)
     }
@@ -303,14 +303,14 @@ fun GreenButton(
 fun QuietButton(text: String, modifier: Modifier = Modifier, icon: ImageVector? = null, onClick: () -> Unit) {
     val c = RT.colors
     Row(
-        modifier.height(48.dp).clip(RoundedCornerShape(50)).background(c.soft).clickable(onClick = onClick).padding(horizontal = 18.dp),
+        modifier.height(52.dp).clip(RoundedCornerShape(50)).background(c.soft).clickable(onClick = onClick).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
     ) {
         if (icon != null) {
             Icon(icon, null, tint = c.ink, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(text, style = MaterialTheme.typography.labelLarge, color = c.ink)
+        Text(text, style = MaterialTheme.typography.labelLarge, color = c.ink, maxLines = 1)
     }
 }
 
@@ -324,13 +324,12 @@ fun VirtuesCard(virtues: List<Evidence.Hadith>, note: Txt?) {
     val c = RT.colors
     val l = lang()
     val p = prefs()
-    val shape = RoundedCornerShape(20.dp)
+    val shape = RoundedCornerShape(16.dp)
     Column(
-        Modifier.fillMaxWidth().clip(shape).background(c.gold.copy(alpha = if (c.dark) 0.12f else 0.09f))
-            .border(1.dp, c.gold.copy(alpha = 0.45f), shape).padding(16.dp),
+        Modifier.fillMaxWidth().clip(shape).background(c.goldSoft).padding(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Rounded.AutoAwesome, null, tint = c.gold, modifier = Modifier.size(20.dp))
+            Icon(RIcons.Star, null, tint = c.gold, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.virtues_title), style = MaterialTheme.typography.titleSmall, color = c.ink)
         }
@@ -340,7 +339,7 @@ fun VirtuesCard(virtues: List<Evidence.Hadith>, note: Txt?) {
             Spacer(Modifier.height(4.dp))
             Text(v.meaning[l], style = MaterialTheme.typography.bodyMedium, color = c.ink)
             Spacer(Modifier.height(8.dp))
-            Sources(listOf(v.source))
+            Sources(listOf(v.source), fill = c.card, color = c.ink)
         }
         note?.let {
             Spacer(Modifier.height(12.dp))

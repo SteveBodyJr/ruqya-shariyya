@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The widget card: the deep green of the Home header, flat. -->
+<!-- The widget card: the green of the Home header, flat. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
-    <solid android:color="#0F6B37" />
+    <solid android:color="#1AB65C" />
     <corners android:radius="24dp" />
 </shape>

@@ -141,7 +141,7 @@ fun SettingsScreen(nav: NavHostController) {
                             }.padding(vertical = 8.dp),
                         ) {
                             Text(title, style = MaterialTheme.typography.titleSmall, color = c.ink)
-                            Text(stringResource(R.string.at_time, hhmm(p.reminderMinute(r))), style = MaterialTheme.typography.bodySmall, color = c.green)
+                            Text(stringResource(R.string.at_time, hhmm(p.reminderMinute(r))), style = MaterialTheme.typography.bodySmall, color = c.link)
                         }
                         Switch(
                             checked = p.reminderOn(r),
@@ -226,7 +226,7 @@ private fun Divider() = HorizontalDivider(Modifier.padding(horizontal = 16.dp), 
 @Composable
 private fun switchColors() = SwitchDefaults.colors(
     checkedThumbColor = RT.colors.onGreen, checkedTrackColor = RT.colors.green,
-    uncheckedTrackColor = RT.colors.soft, uncheckedBorderColor = RT.colors.line,
+    uncheckedThumbColor = RT.colors.muted, uncheckedTrackColor = RT.colors.soft, uncheckedBorderColor = RT.colors.line,
 )
 
 @Composable
@@ -234,7 +234,7 @@ private fun Row2(title: String, value: String, onClick: () -> Unit) {
     val c = RT.colors
     Column(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp)) {
         Text(title, style = MaterialTheme.typography.titleSmall, color = c.ink)
-        Text(value, style = MaterialTheme.typography.bodySmall, color = c.green)
+        Text(value, style = MaterialTheme.typography.bodySmall, color = c.link)
     }
 }
 
@@ -272,7 +272,7 @@ private fun <T> Choice(title: String, options: List<Pair<T, String>>, selected: 
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close), color = c.green) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close), color = c.link) } },
     )
 }
 
@@ -294,12 +294,12 @@ private fun FontDialog(selected: ArabicFont, onDismiss: () -> Unit, onPick: (Ara
                         }
                         ArabicText(
                             if (f == ArabicFont.MADINAH) content.basmalaHafs else content.basmalaTanzil,
-                            size = 26, font = f, color = c.green,
+                            size = 26, font = f, color = c.link,
                         )
                     }
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close), color = c.green) } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close), color = c.link) } },
     )
 }

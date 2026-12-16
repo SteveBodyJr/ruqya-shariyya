@@ -1,8 +1,10 @@
-<!-- The gold onion-dome line from the Home header, small, with its star. -->
+<!-- Thin mosque arches from the Home header, small. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="72dp" android:height="72dp" android:viewportWidth="72" android:viewportHeight="72">
-    <path android:strokeColor="#D4A72C" android:strokeWidth="1.6" android:fillColor="#00000000"
-        android:pathData="M10,70 C8,44 30,34 36,14 C42,34 64,44 62,70" />
-    <path android:fillColor="#D4A72C"
-        android:pathData="M36,4 L37.2,7.8 L41,9 L37.2,10.2 L36,14 L34.8,10.2 L31,9 L34.8,7.8 Z" />
+    <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.35" android:strokeWidth="1.4" android:fillColor="#00000000"
+        android:pathData="M8,72 V42 C8,22 26,16 36,4 C46,16 64,22 64,42 V72" />
+    <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.35" android:strokeWidth="1.4" android:fillColor="#00000000"
+        android:pathData="M18,72 V48 C18,34 29,29 36,20 C43,29 54,34 54,48 V72" />
+    <path android:strokeColor="#FFFFFF" android:strokeAlpha="0.35" android:strokeWidth="1.4" android:fillColor="#00000000"
+        android:pathData="M28,72 V54 C28,46 33,43 36,37 C39,43 44,46 44,54 V72" />
 </vector>

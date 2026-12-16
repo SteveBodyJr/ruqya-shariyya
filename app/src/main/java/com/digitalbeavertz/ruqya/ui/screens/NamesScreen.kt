@@ -1,5 +1,6 @@
 package com.digitalbeavertz.ruqya.ui.screens
 
+import com.digitalbeavertz.ruqya.ui.theme.RIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -52,7 +52,7 @@ import com.digitalbeavertz.ruqya.ui.components.Note
 import com.digitalbeavertz.ruqya.ui.components.RCard
 import com.digitalbeavertz.ruqya.ui.components.ScreenPadding
 import com.digitalbeavertz.ruqya.ui.components.Sources
-import com.digitalbeavertz.ruqya.ui.components.StarBadge
+import com.digitalbeavertz.ruqya.ui.components.NumberCircle
 import com.digitalbeavertz.ruqya.ui.components.content
 import com.digitalbeavertz.ruqya.ui.components.lang
 import com.digitalbeavertz.ruqya.ui.components.t
@@ -103,7 +103,7 @@ fun NamesScreen() {
                     Spacer(Modifier.height(6.dp))
                     Text(
                         stringResource(if (introOpen) R.string.show_less else R.string.read_more),
-                        style = MaterialTheme.typography.labelLarge, color = c.green,
+                        style = MaterialTheme.typography.labelLarge, color = c.link,
                     )
                 }
                 Spacer(Modifier.height(10.dp))
@@ -121,10 +121,10 @@ fun NamesScreen() {
 private fun SearchField(value: String, onChange: (String) -> Unit) {
     val c = RT.colors
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(c.card).padding(horizontal = 16.dp, vertical = 12.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(50)).background(c.soft).padding(horizontal = 16.dp, vertical = 13.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Rounded.Search, null, tint = c.muted)
+        Icon(RIcons.Search, null, tint = c.muted)
         androidx.compose.foundation.layout.Box(Modifier.weight(1f).padding(start = 10.dp)) {
             if (value.isEmpty()) Text(stringResource(R.string.names_search), style = MaterialTheme.typography.bodyLarge, color = c.muted)
             BasicTextField(
@@ -139,8 +139,8 @@ private fun SearchField(value: String, onChange: (String) -> Unit) {
 private fun NameCard(n: Name, onClick: () -> Unit) {
     val c = RT.colors
     RCard(onClick = onClick, padding = 14.dp) {
-        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { StarBadge("${n.number}", 34.dp) }
-        ArabicText(n.ar, size = 30, color = c.green, align = TextAlign.Center, modifier = Modifier.padding(vertical = 2.dp))
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { NumberCircle("${n.number}", 34.dp) }
+        ArabicText(n.ar, size = 30, color = c.link, align = TextAlign.Center, modifier = Modifier.padding(vertical = 2.dp))
         Text(n.translit, style = MaterialTheme.typography.titleSmall, color = c.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         Text(
             n.meaning.t(), style = MaterialTheme.typography.bodySmall, color = c.muted, textAlign = TextAlign.Center,
@@ -156,13 +156,13 @@ private fun NameSheet(n: Name, onDismiss: () -> Unit) {
     val l = lang()
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true), containerColor = c.canvas) {
         Column(Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 20.dp).navigationBarsPadding().padding(bottom = 20.dp)) {
-            Text(stringResource(R.string.name_number, n.number), style = MaterialTheme.typography.labelSmall, color = c.gold, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
-            ArabicText(n.ar, size = 46, color = c.green, align = TextAlign.Center)
+            Text(stringResource(R.string.name_number, n.number), style = MaterialTheme.typography.labelMedium, color = c.muted, modifier = Modifier.fillMaxWidth(), textAlign = TextAlign.Center)
+            ArabicText(n.ar, size = 46, color = c.link, align = TextAlign.Center)
             Text(n.translit, style = MaterialTheme.typography.headlineSmall, color = c.ink, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(6.dp))
             Text(n.meaning[l], style = MaterialTheme.typography.bodyLarge, color = c.muted, textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
             Spacer(Modifier.height(18.dp))
-            Text(stringResource(R.string.name_source), style = MaterialTheme.typography.labelSmall, color = c.muted)
+            Text(stringResource(R.string.name_source), style = MaterialTheme.typography.titleMedium, color = c.ink)
             Spacer(Modifier.height(8.dp))
             when {
                 n.ayah != null -> EvidenceCard(Evidence.Quran(Passage("name-${n.number}", n.meaning, listOf(n.ayah))))
@@ -181,7 +181,7 @@ private fun NameSheet(n: Name, onDismiss: () -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             TextButton(onClick = onDismiss, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text(stringResource(R.string.close), color = c.green)
+                Text(stringResource(R.string.close), color = c.link)
             }
         }
     }

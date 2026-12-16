@@ -1,5 +1,6 @@
 package com.digitalbeavertz.ruqya.ui.screens
 
+import com.digitalbeavertz.ruqya.ui.theme.RIcons
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -18,10 +18,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import com.digitalbeavertz.ruqya.R
 import com.digitalbeavertz.ruqya.ui.components.Chip
-import com.digitalbeavertz.ruqya.ui.components.GreenButton
 import com.digitalbeavertz.ruqya.ui.components.Header
 import com.digitalbeavertz.ruqya.ui.components.RCard
 import com.digitalbeavertz.ruqya.ui.components.ScreenPadding
@@ -77,23 +72,21 @@ fun DeenScreen(nav: NavHostController) {
             val launch = if (here) null else context.packageManager.getLaunchIntentForPackage(app.pkg)
             RCard {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(painterResource(app.icon), null, Modifier.size(56.dp).clip(RoundedCornerShape(16.dp)))
+                    Image(painterResource(app.icon), null, Modifier.size(54.dp).clip(RoundedCornerShape(15.dp)))
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(app.name, style = MaterialTheme.typography.titleMedium, color = c.ink)
                         Spacer(Modifier.height(2.dp))
                         Text(stringResource(app.tagline), style = MaterialTheme.typography.bodySmall, color = c.muted)
                     }
-                }
-                Spacer(Modifier.height(12.dp))
-                when {
-                    here -> Chip(stringResource(R.string.deen_here))
-                    launch != null -> GreenButton(
-                        stringResource(R.string.deen_open), Modifier.fillMaxWidth(), Icons.AutoMirrored.Rounded.ArrowForward, iconAfter = true,
-                    ) { context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
-                    else -> GreenButton(
-                        stringResource(R.string.deen_get), Modifier.fillMaxWidth(), Icons.Rounded.Download, iconAfter = true,
-                    ) { open(context, DEEN_URL + "#" + app.id) }
+                    Spacer(Modifier.width(10.dp))
+                    when {
+                        here -> Chip(stringResource(R.string.deen_here))
+                        launch != null -> Chip(stringResource(R.string.deen_open), fill = c.green, color = c.onGreen) {
+                            context.startActivity(launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                        }
+                        else -> Chip(stringResource(R.string.deen_get), fill = c.green, color = c.onGreen) { open(context, DEEN_URL + "#" + app.id) }
+                    }
                 }
             }
         }
@@ -104,7 +97,7 @@ fun DeenScreen(nav: NavHostController) {
                         Text(stringResource(R.string.deen_site), style = MaterialTheme.typography.titleSmall, color = c.onGreenSoft)
                         Text(stringResource(R.string.deen_site_sub), style = MaterialTheme.typography.bodySmall, color = c.onGreenSoft)
                     }
-                    Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, tint = c.onGreenSoft)
+                    Icon(RIcons.Open, null, tint = c.onGreenSoft)
                 }
             }
         }

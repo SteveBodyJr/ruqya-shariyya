@@ -94,8 +94,8 @@
     <string name="names_subtitle">Majina 99 aliyoyakusanya Ibn Uthaymeen kutoka katika Qur\'an na Sunnah</string>
     <string name="names_search">Tafuta jina au maana</string>
     <string name="names_weak">Orodha maarufu inatoka katika %1$s, yenye daraja la %2$s.</string>
-    <string name="name_number">JINA LA %d KATI YA 99</string>
-    <string name="name_source">LIMETOKA WAPI</string>
+    <string name="name_number">Jina la %d kati ya 99</string>
+    <string name="name_source">Limetoka wapi</string>
     <string name="name_from_sunnah">Jina hili limetoka katika Sunnah ya Mtume.</string>
 
     <string name="translation_question">Ungependa tafsiri ipi?</string>
@@ -108,7 +108,6 @@
     <string name="choose_adhkar">Chagua adhkar</string>
     <string name="guidance">Mwongozo</string>
     <string name="see_all">Ona zote</string>
-    <string name="next_in">%1$s baada ya %2$s</string>
     <plurals name="adhkar_count">
         <item quantity="one">kipengele %d</item>
         <item quantity="other">vipengele %d</item>
@@ -198,7 +197,7 @@
     <string name="src_guide_title">Mwongozo wa kijicho</string>
     <string name="src_guide">Hatua za kijicho zinafuata mwongozo \'Ruqyah sahihi kwa kujitibu na kijicho\' (mwongozo wa kujisomea kwa mujibu wa Qur\'an na Sunnah, kwa ufahamu wa Salafus-Swaalih).</string>
     <string name="src_fonts_title">Hati</string>
-    <string name="src_fonts">KFGQPC Uthmanic Script Hafs (King Fahd Complex). Amiri Quran, Scheherazade New, Noto Naskh Arabic na Plus Jakarta Sans chini ya leseni ya SIL Open Font.</string>
+    <string name="src_fonts">KFGQPC Uthmanic Script Hafs (King Fahd Complex). Amiri Quran, Scheherazade New, Noto Naskh Arabic na Inter chini ya leseni ya SIL Open Font.</string>
     <string name="about_disclaimer_title">Tafadhali zingatia</string>
     <string name="about_disclaimer">Ruqyah ni ibada na sababu ya kuomba uponyaji; hakuna ahadi ya kupona ndani ya muda maalumu. Haichukui nafasi ya matibabu: ikiwa dalili zinaendelea au ni kali, mwone daktari pia. Programu hii haitambui ugonjwa wowote. Ukiona kosa, tafadhali liripoti ili lirekebishwe.</string>
     <string name="version">Toleo %s</string>
@@ -216,4 +215,12 @@
     <string name="deen_get">Pakua</string>
     <string name="deen_site">Ukurasa wa Deen kwenye tovuti</string>
     <string name="deen_site_sub">Programu zote za Deen, matoleo mapya na maelezo ya kupakua</string>
+
+    <!-- Home, 1.6.0 -->
+    <string name="next_label">%s baada ya</string>
+    <string name="read_today">Umesoma leo</string>
+    <string name="of_total">kati ya %d</string>
+    <string name="routines_note">Asubuhi, jioni na kabla ya kulala</string>
+    <string name="name_of_day">Jina la leo</string>
+    <string name="open_it">Fungua</string>
 </resources>

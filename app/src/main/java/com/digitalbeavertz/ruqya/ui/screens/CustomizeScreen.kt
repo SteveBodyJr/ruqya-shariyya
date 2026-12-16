@@ -39,7 +39,7 @@ import com.digitalbeavertz.ruqya.data.Step
 import com.digitalbeavertz.ruqya.ui.components.Header
 import com.digitalbeavertz.ruqya.ui.components.QuietButton
 import com.digitalbeavertz.ruqya.ui.components.ScreenPadding
-import com.digitalbeavertz.ruqya.ui.components.StarBadge
+import com.digitalbeavertz.ruqya.ui.components.NumberCircle
 import com.digitalbeavertz.ruqya.ui.components.content
 import com.digitalbeavertz.ruqya.ui.components.lang
 import com.digitalbeavertz.ruqya.ui.components.prefs
@@ -81,7 +81,7 @@ fun CustomizeScreen(nav: NavHostController, startId: String) {
             }
             Text(
                 stringResource(R.string.chosen_of, chosen.size, routine.steps.size),
-                style = MaterialTheme.typography.labelMedium, color = c.green, modifier = Modifier.padding(start = 4.dp, top = 4.dp, bottom = 10.dp),
+                style = MaterialTheme.typography.labelMedium, color = c.link, modifier = Modifier.padding(start = 4.dp, top = 4.dp, bottom = 10.dp),
             )
         }
         itemsIndexed(routine.steps, key = { _, s -> s.key }) { i, step ->
@@ -94,7 +94,7 @@ fun CustomizeScreen(nav: NavHostController, startId: String) {
                     .clickable { toggle(step) }.padding(start = 10.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                StarBadge("${i + 1}", 34.dp)
+                NumberCircle("${i + 1}", 34.dp, filled = on)
                 Spacer(Modifier.width(10.dp))
                 Column(Modifier.weight(1f)) {
                     Text(step.title[l], style = MaterialTheme.typography.titleSmall, color = c.ink, maxLines = 2)
@@ -105,7 +105,7 @@ fun CustomizeScreen(nav: NavHostController, startId: String) {
                     }
                     if (preview != null) {
                         Text(
-                            preview, maxLines = 1, overflow = TextOverflow.Ellipsis, color = c.green, modifier = Modifier.fillMaxWidth(),
+                            preview, maxLines = 1, overflow = TextOverflow.Ellipsis, color = c.link, modifier = Modifier.fillMaxWidth(),
                             style = TextStyle(fontFamily = arabicFamily(proseFont(p.arabicFont)), fontSize = 17.sp, textDirection = TextDirection.Rtl),
                         )
                     }

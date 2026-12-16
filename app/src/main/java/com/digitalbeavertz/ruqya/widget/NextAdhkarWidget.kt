@@ -98,7 +98,7 @@ class NextAdhkarWidget : AppWidgetProvider() {
                     val done = prefs.lastDone(r.id) == today
                     v.setTextViewText(viewId, lc.getString(label))
                     v.setInt(viewId, "setBackgroundResource", if (done) R.drawable.widget_pill_done else R.drawable.widget_pill_todo)
-                    v.setTextColor(viewId, if (done) 0xFF14261A.toInt() else 0xFFFFFFFF.toInt())
+                    v.setTextColor(viewId, if (done) 0xFF0B7A3C.toInt() else 0xFFFFFFFF.toInt())
                     v.setOnClickPendingIntent(viewId, open(context, "run/${r.id}", 20 + i))
                 }
                 v.setOnClickPendingIntent(R.id.root, open(context, "run/${routine.id}", 10))

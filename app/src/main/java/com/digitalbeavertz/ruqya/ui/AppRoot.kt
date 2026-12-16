@@ -1,37 +1,21 @@
 package com.digitalbeavertz.ruqya.ui
 
+import com.digitalbeavertz.ruqya.ui.components.BarTab
+import com.digitalbeavertz.ruqya.ui.components.BottomBar
+import com.digitalbeavertz.ruqya.ui.theme.RIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsTopHeight
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.MenuBook
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.School
-import androidx.compose.material.icons.rounded.VolunteerActivism
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import android.app.Activity
 import androidx.compose.runtime.LaunchedEffect
@@ -41,12 +25,7 @@ import androidx.core.view.WindowCompat
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -137,41 +116,21 @@ fun AppRoot(startRoute: String?, onStartRouteUsed: () -> Unit) {
             enter = fadeIn() + slideInVertically { it },
             exit = fadeOut() + slideOutVertically { it },
             modifier = Modifier.align(Alignment.BottomCenter),
-        ) { BottomBar(nav, route) }
-    }
-}
-
-/** A plain bottom bar across the screen: icon and label for each tab, green when selected. */
-@Composable
-private fun BottomBar(nav: NavHostController, route: String?) {
-    val c = RT.colors
-    Column(Modifier.fillMaxWidth().background(c.card)) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(c.line))
-        Row(Modifier.fillMaxWidth().navigationBarsPadding().height(66.dp), verticalAlignment = Alignment.CenterVertically) {
-            Tab(Icons.Rounded.Home, stringResource(R.string.tab_home), route == "home") { nav.goTab("home") }
-            Tab(Icons.AutoMirrored.Rounded.MenuBook, stringResource(R.string.tab_ruqya), route == "ruqya") { nav.goTab("ruqya") }
-            Tab(Icons.Rounded.VolunteerActivism, stringResource(R.string.tab_duas), route == "duas") { nav.goTab("duas") }
-            Tab(Icons.Rounded.AutoAwesome, stringResource(R.string.tab_names), route == "names") { nav.goTab("names") }
-            Tab(Icons.Rounded.School, stringResource(R.string.tab_learn), route == "learn") { nav.goTab("learn") }
-        }
+        ) { Tabs(nav, route) }
     }
 }
 
 @Composable
-private fun RowScope.Tab(icon: ImageVector, label: String, selected: Boolean, onClick: () -> Unit) {
-    val c = RT.colors
-    val tint = if (selected) c.green else c.muted
-    Column(
-        Modifier.weight(1f).fillMaxHeight().clickable(onClick = onClick),
-        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center,
-    ) {
-        Icon(icon, label, tint = tint, modifier = Modifier.size(24.dp))
-        Text(
-            label, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 0.sp), color = tint,
-            modifier = Modifier.padding(top = 3.dp), maxLines = 1,
-        )
-    }
-}
+private fun Tabs(nav: NavHostController, route: String?) = BottomBar(
+    listOf(
+        BarTab("home", stringResource(R.string.tab_home), RIcons.Home),
+        BarTab("ruqya", stringResource(R.string.tab_ruqya), RIcons.Quran),
+        BarTab("duas", stringResource(R.string.tab_duas), RIcons.Duas),
+        BarTab("names", stringResource(R.string.tab_names), RIcons.Names),
+        BarTab("learn", stringResource(R.string.tab_learn), RIcons.Learn),
+    ),
+    route,
+) { nav.goTab(it) }
 
 private fun NavHostController.goTab(route: String) {
     navigate(route) {

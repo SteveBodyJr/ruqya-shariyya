@@ -96,8 +96,8 @@
     <string name="names_subtitle">The 99 names gathered by Ibn Uthaymeen from the Quran and Sunnah</string>
     <string name="names_search">Search a name or meaning</string>
     <string name="names_weak">The well-known list comes from %1$s, graded %2$s.</string>
-    <string name="name_number">NAME %d OF 99</string>
-    <string name="name_source">WHERE IT COMES FROM</string>
+    <string name="name_number">Name %d of 99</string>
+    <string name="name_source">Where it comes from</string>
     <string name="name_from_sunnah">This name comes from the Sunnah of the Prophet.</string>
 
     <string name="translation_question">Which translation would you like?</string>
@@ -110,7 +110,6 @@
     <string name="choose_adhkar">Choose adhkar</string>
     <string name="guidance">Guidance</string>
     <string name="see_all">See all</string>
-    <string name="next_in">%1$s in %2$s</string>
     <plurals name="adhkar_count">
         <item quantity="one">%d item</item>
         <item quantity="other">%d items</item>
@@ -200,7 +199,7 @@
     <string name="src_guide_title">The evil-eye guide</string>
     <string name="src_guide">The evil-eye session follows the guide \'Ruqyah sahihi kwa kujitibu na kijicho\' (a self-ruqya guide according to the Quran and Sunnah, with the understanding of the Salaf).</string>
     <string name="src_fonts_title">Fonts</string>
-    <string name="src_fonts">KFGQPC Uthmanic Script Hafs (King Fahd Complex). Amiri Quran, Scheherazade New, Noto Naskh Arabic and Plus Jakarta Sans under the SIL Open Font License.</string>
+    <string name="src_fonts">KFGQPC Uthmanic Script Hafs (King Fahd Complex). Amiri Quran, Scheherazade New, Noto Naskh Arabic and Inter under the SIL Open Font License.</string>
     <string name="about_disclaimer_title">Please note</string>
     <string name="about_disclaimer">Ruqya is worship and a means of asking Allah for healing; there is no promise of recovery within a fixed time. It does not replace medical care: if symptoms continue or are severe, see a doctor too. This app does not diagnose anything. If you find a mistake, please report it so it can be corrected.</string>
     <string name="version">Version %s</string>
@@ -218,4 +217,12 @@
     <string name="deen_get">Download</string>
     <string name="deen_site">The Deen page on the website</string>
     <string name="deen_site_sub">All Deen apps, new versions and how to install them</string>
+
+    <!-- Home, 1.6.0 -->
+    <string name="next_label">%s in</string>
+    <string name="read_today">Read today</string>
+    <string name="of_total">of %d</string>
+    <string name="routines_note">Morning, evening and before sleep</string>
+    <string name="name_of_day">Name of the day</string>
+    <string name="open_it">Open</string>
 </resources>

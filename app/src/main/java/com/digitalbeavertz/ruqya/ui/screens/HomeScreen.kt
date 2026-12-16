@@ -1,11 +1,7 @@
 package com.digitalbeavertz.ruqya.ui.screens
 
-import android.Manifest
-import android.os.Build
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import com.digitalbeavertz.ruqya.ui.theme.RIcons
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -20,20 +16,12 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -57,15 +45,10 @@ import com.digitalbeavertz.ruqya.R
 import com.digitalbeavertz.ruqya.RuqyaApp
 import com.digitalbeavertz.ruqya.audio.AudioPack
 import com.digitalbeavertz.ruqya.audio.DownloadState
-import com.digitalbeavertz.ruqya.core.Dates
-import com.digitalbeavertz.ruqya.core.streak
 import com.digitalbeavertz.ruqya.data.Lang
-import com.digitalbeavertz.ruqya.data.Routine
 import com.digitalbeavertz.ruqya.data.Session
 import com.digitalbeavertz.ruqya.data.Translation
-import com.digitalbeavertz.ruqya.notify.Reminders
 import com.digitalbeavertz.ruqya.ui.components.ArabicText
-import com.digitalbeavertz.ruqya.ui.components.AyahArabic
 import com.digitalbeavertz.ruqya.ui.components.BottomBarSpace
 import com.digitalbeavertz.ruqya.ui.components.GreenButton
 import com.digitalbeavertz.ruqya.ui.components.IconBadge
@@ -97,7 +80,7 @@ fun WelcomeScreen() {
             Icon(androidx.compose.ui.res.painterResource(R.drawable.ic_mark), null, tint = c.onGreen, modifier = Modifier.size(52.dp))
         }
         Spacer(Modifier.height(20.dp))
-        ArabicText("الرُّقْيَةُ الشَّرْعِيَّةُ", size = 34, color = c.green, align = TextAlign.Center)
+        ArabicText("الرُّقْيَةُ الشَّرْعِيَّةُ", size = 34, color = c.link, align = TextAlign.Center)
         Text("Ruqya Shariyya", style = MaterialTheme.typography.headlineLarge, color = c.ink)
         Spacer(Modifier.height(10.dp))
         Text(
@@ -194,7 +177,7 @@ fun AudioPackCard(compact: Boolean) {
     if (compact && complete) return
     RCard {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            IconBadge(Icons.Rounded.Headphones, 40.dp)
+            IconBadge(RIcons.Headphones, 40.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.audio_title), style = MaterialTheme.typography.titleMedium, color = c.ink)
@@ -223,7 +206,7 @@ fun AudioPackCard(compact: Boolean) {
         }
         if (!complete && running == null) {
             Spacer(Modifier.height(12.dp))
-            GreenButton(stringResource(R.string.audio_download), Modifier.fillMaxWidth(), icon = Icons.Rounded.Download) {
+            GreenButton(stringResource(R.string.audio_download), Modifier.fillMaxWidth(), icon = RIcons.Download) {
                 AudioPack.start(context)
             }
         } else if (running != null) {
@@ -275,13 +258,13 @@ private fun SessionCard(s: Session, lastDone: LocalDate?, times: Int, onClick: (
                 Text(
                     pluralStringResource(R.plurals.steps, s.steps.size, s.steps.size) +
                         (if (times > 0) "  ·  " + pluralStringResource(R.plurals.times_done, times, times) else ""),
-                    style = MaterialTheme.typography.labelMedium, color = c.green,
+                    style = MaterialTheme.typography.labelMedium, color = c.link,
                 )
                 lastDone?.let {
                     Text(stringResource(R.string.last_done, it.toString()), style = MaterialTheme.typography.bodySmall, color = c.muted)
                 }
             }
-            Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, tint = c.muted, modifier = Modifier.size(20.dp))
+            Icon(RIcons.Next, null, tint = c.muted, modifier = Modifier.size(22.dp))
         }
     }
     Spacer(Modifier.height(10.dp))

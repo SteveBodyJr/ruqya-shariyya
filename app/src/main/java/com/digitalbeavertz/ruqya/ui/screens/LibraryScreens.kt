@@ -1,5 +1,7 @@
 package com.digitalbeavertz.ruqya.ui.screens
 
+import androidx.compose.foundation.layout.size
+import com.digitalbeavertz.ruqya.ui.theme.RIcons
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -18,12 +20,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -58,7 +55,7 @@ import com.digitalbeavertz.ruqya.ui.components.QuietButton
 import com.digitalbeavertz.ruqya.ui.components.RCard
 import com.digitalbeavertz.ruqya.ui.components.ScreenPadding
 import com.digitalbeavertz.ruqya.ui.components.SectionTitle
-import com.digitalbeavertz.ruqya.ui.components.StarBadge
+import com.digitalbeavertz.ruqya.ui.components.NumberCircle
 import com.digitalbeavertz.ruqya.ui.components.VirtuesCard
 import com.digitalbeavertz.ruqya.ui.components.Sources
 import com.digitalbeavertz.ruqya.ui.components.content
@@ -84,14 +81,14 @@ fun DuasScreen(nav: NavHostController) {
                 item(key = d.id) {
                     RCard(onClick = { nav.navigate("dua/${d.id}") }, padding = 14.dp) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            StarBadge("${n + 1}", 34.dp)
+                            NumberCircle("${n + 1}", 34.dp)
                             Spacer(Modifier.width(10.dp))
                             Text(d.title[l], style = MaterialTheme.typography.titleSmall, color = c.ink, modifier = Modifier.weight(1f))
                             Chip(pluralStringResource(R.plurals.times, d.count, d.count), fill = c.soft, color = c.ink)
                         }
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            d.ar, maxLines = 1, overflow = TextOverflow.Ellipsis, color = c.green,
+                            d.ar, maxLines = 1, overflow = TextOverflow.Ellipsis, color = c.link,
                             style = TextStyle(fontFamily = arabicFamily(proseFont(p.arabicFont)), fontSize = 20.sp, textDirection = TextDirection.Rtl),
                             modifier = Modifier.fillMaxWidth(),
                         )
@@ -134,10 +131,10 @@ fun DuaScreen(nav: NavHostController, id: String) {
             Sources(d.sources)
             Spacer(Modifier.height(18.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                QuietButton(stringResource(R.string.copy), Modifier.weight(1f), Icons.Rounded.ContentCopy) {
+                QuietButton(stringResource(R.string.copy), Modifier.weight(1f), RIcons.Copy) {
                     copy(context, shareText(d, content, l))
                 }
-                QuietButton(stringResource(R.string.share), Modifier.weight(1f), Icons.Rounded.Share) {
+                QuietButton(stringResource(R.string.share), Modifier.weight(1f), RIcons.Share) {
                     share(context, shareText(d, content, l))
                 }
             }
@@ -178,7 +175,7 @@ fun LearnScreen(nav: NavHostController) {
                         IconBadge(iconFor(a.icon), 42.dp)
                         Spacer(Modifier.width(14.dp))
                         Text(a.title.t(), style = MaterialTheme.typography.titleMedium, color = c.ink, modifier = Modifier.weight(1f))
-                        Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, tint = c.muted)
+                        Icon(RIcons.Next, null, tint = c.muted, modifier = Modifier.size(22.dp))
                     }
                 }
                 Spacer(Modifier.height(8.dp))
@@ -188,7 +185,7 @@ fun LearnScreen(nav: NavHostController) {
             Spacer(Modifier.height(8.dp))
             RCard(onClick = { nav.navigate("about") }, fill = c.soft) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    IconBadge(Icons.Rounded.Verified, 42.dp, fill = c.card)
+                    IconBadge(RIcons.Shield, 42.dp, fill = c.card)
                     Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.about_sources), style = MaterialTheme.typography.titleMedium, color = c.ink)
@@ -279,7 +276,7 @@ fun AboutScreen(nav: NavHostController) {
                 RCard(onClick = if (url.isNotEmpty()) ({ open(url) }) else null) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(title), style = MaterialTheme.typography.titleSmall, color = c.ink, modifier = Modifier.weight(1f))
-                        if (url.isNotEmpty()) Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, tint = c.muted)
+                        if (url.isNotEmpty()) Icon(RIcons.Open, null, tint = c.muted)
                     }
                     Spacer(Modifier.height(4.dp))
                     Text(stringResource(text), style = MaterialTheme.typography.bodySmall, color = c.muted)
